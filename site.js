@@ -14,7 +14,7 @@ const dialog = document.querySelector('.player');
 const video = dialog.querySelector('video');
 let trigger = null;
 const clips = {
-  '0': 'reel-fullhd', '1.54': 'creative', '4.1': 'holiday', '6.7': 'story',
+  '1.54': 'creative', '4.1': 'holiday', '6.7': 'story',
   '9.2': 'action', '10.9': 'pro', '13.3': 'site-showcase'
 };
 for (const button of document.querySelectorAll('[data-reel]')) {
@@ -37,33 +37,52 @@ dialog.addEventListener('click', (event) => {
       event.clientY < frame.top || event.clientY > frame.bottom) dialog.close();
 });
 
-const preview = document.querySelector('.reel-frame');
-const previewToggle = document.querySelector('.preview-toggle');
+const photos = document.querySelector('.work-photos');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let previewVisible = false;
-let previewPaused = false;
-function updatePreview() {
-  if (reducedMotion.matches || previewPaused || !previewVisible || document.hidden || dialog.open) {
-    preview.pause();
-    return;
-  }
-  if (!preview.getAttribute('src')) preview.src = preview.dataset.src;
-  preview.play().catch(() => { previewToggle.hidden = true; });
+const hoverDevice = matchMedia('(hover: hover)');
+const photoCards = [...photos.querySelectorAll('.work-photo')].map((button) => {
+  const img = button.querySelector('img');
+  const frames = [img.src];
+  const clip = clips[button.dataset.reel];
+  const preload = [1, 2].map(async (take) => {
+    const frame = new Image();
+    frame.src = 'media/'+clip+'-alt-'+take+'.webp';
+    try {
+      await frame.decode();
+      return frame.src;
+    } catch {
+      return null;
+    }
+  });
+  return { button, img, frames, preload };
+});
+
+let shuffleTimer = 0;
+let turn = 0;
+
+function updateShuffle() {
+  clearInterval(shuffleTimer);
+  if (reducedMotion.matches || document.hidden) return;
+  shuffleTimer = setInterval(() => {
+    if (dialog.open || photos.matches(':active') || photos.querySelector(':focus-visible') ||
+        (hoverDevice.matches && photos.matches(':hover'))) return;
+
+    turn += 1;
+    photoCards.forEach(({ button, img, frames }, index) => {
+      button.dataset.photoPosition = (index + turn) % photoCards.length + 1;
+      img.src = frames[turn % frames.length];
+      img.animate([{ opacity: .58 }, { opacity: 1 }], {
+        duration: 330,
+        easing: 'ease-out'
+      });
+    });
+  }, 5200);
 }
-preview.addEventListener('playing', () => { previewToggle.hidden = false; });
-previewToggle.addEventListener('click', () => {
-  previewPaused = !previewPaused;
-  previewToggle.textContent = previewPaused ? 'Включить превью' : 'Пауза';
-  updatePreview();
+
+Promise.all(photoCards.map(async ({ frames, preload }) => {
+  frames.push(...(await Promise.all(preload)).filter(Boolean));
+})).then(() => {
+  document.addEventListener('visibilitychange', updateShuffle);
+  reducedMotion.addEventListener('change', updateShuffle);
+  updateShuffle();
 });
-new IntersectionObserver(([entry]) => {
-  previewVisible = entry.isIntersecting;
-  updatePreview();
-}, {threshold: 0.25}).observe(preview);
-reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) previewToggle.hidden = true;
-  updatePreview();
-});
-document.addEventListener('visibilitychange', updatePreview);
-document.querySelector('.reel').addEventListener('click', updatePreview);
-dialog.addEventListener('close', updatePreview);
