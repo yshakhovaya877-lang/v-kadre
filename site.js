@@ -20,7 +20,7 @@ const clips = {
 for (const button of document.querySelectorAll('[data-reel]')) {
   button.addEventListener('click', () => {
     trigger = button;
-    video.src = 'media/'+clips[button.dataset.reel]+'.mp4';
+    video.src = 'media/'+clips[button.dataset.reel]+'.mp4?v=e1906ca';
     video.muted = false;
     dialog.showModal();
     video.play().catch(() => {});
