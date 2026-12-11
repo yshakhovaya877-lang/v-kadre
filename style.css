@@ -15,4 +15,3 @@
 .reel-wrap{width:min(100%,345px);justify-self:center}
 .reel-frame{aspect-ratio:9/16;object-fit:contain;background:var(--ink)}
 @media(max-width:650px){.reel-wrap{width:min(100%,310px)}.reel{width:100%}.preview-toggle{right:12px}}
-.concepts{padding-top:0}.concepts .tile a{display:block;text-decoration:none}.concepts .tile a:hover{text-decoration:underline;text-underline-offset:4px}.concepts .tile img{display:block;aspect-ratio:3/2;object-fit:contain;background:var(--ink)}.concepts .tile-label{display:block;min-height:0;font-weight:700;overflow-wrap:anywhere}

@@ -15,7 +15,7 @@ const video = dialog.querySelector('video');
 let trigger = null;
 const clips = {
   '0': 'reel-fullhd', '1.54': 'creative', '4.1': 'holiday', '6.7': 'story',
-  '9.2': 'action', '10.9': 'pro', '13.3': 'site'
+  '9.2': 'action', '10.9': 'pro', '13.3': 'site-showcase'
 };
 for (const button of document.querySelectorAll('[data-reel]')) {
   button.addEventListener('click', () => {
