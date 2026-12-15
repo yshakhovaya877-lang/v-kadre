@@ -65,10 +65,10 @@
 .work-photo:nth-child(4) img { object-position: 23% 32%; }
 .work-photo[data-photo-position="1"] { --x: 25%; --y: 24%; --angle: -17deg; --layer: 2; }
 .work-photo[data-photo-position="2"] { --x: 73%; --y: 19%; --angle: 14deg; --layer: 1; }
-.work-photo[data-photo-position="3"] { --x: 79%; --y: 57%; --angle: -10deg; --layer: 2; }
+.work-photo[data-photo-position="3"] { --x: 79%; --y: 57%; --angle: -10deg; --layer: 3; }
 .work-photo[data-photo-position="4"] { --x: 23%; --y: 62%; --angle: 13deg; --layer: 1; }
 .work-photo[data-photo-position="5"] { --x: 53%; --y: 43%; --angle: -13deg; --layer: 4; }
-.work-photo[data-photo-position="6"] { --x: 57%; --y: 76%; --angle: 8deg; --layer: 3; }
+.work-photo[data-photo-position="6"] { --x: 57%; --y: 76%; --angle: 8deg; --layer: 2; }
 .work-photo:focus-visible {
   z-index: 6;
   outline-color: var(--lime);
@@ -81,4 +81,24 @@
 }
 @media (max-width: 650px) {
   .photo-spread { width: min(100%, 430px); aspect-ratio: 1.05; }
+}
+
+.work-photos { container-type: inline-size; }
+.photo-label {
+  position: absolute;
+  inset: 8% 0 auto;
+  margin-inline: auto;
+  width: max-content;
+  padding: .3em .65em;
+  border-radius: .35em;
+  background: var(--lime);
+  color: var(--ink);
+  font: bold clamp(10px, 2.7cqw, 16px)/1.1 Arial, sans-serif;
+  pointer-events: none;
+}
+[data-photo-position="3"] .photo-label { inset: auto 7% 10% auto; }
+[data-photo-position="4"] .photo-label { inset: auto auto 8% 5%; }
+[data-photo-position="6"] .photo-label { inset: auto 0 9%; }
+@media (min-width: 651px) and (max-width: 700px) {
+  [data-photo-position="4"] .photo-label { padding-inline: .35em; font-size: 9px; }
 }
