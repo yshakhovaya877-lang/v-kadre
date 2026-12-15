@@ -12,23 +12,32 @@ form.addEventListener('submit', (event) => {
 
 const dialog = document.querySelector('.player');
 const video = dialog.querySelector('video');
-let trigger = null;
+
 const clips = {
   '1.54': 'creative', '4.1': 'holiday', '6.7': 'story',
   '9.2': 'action', '10.9': 'pro', '13.3': 'site-showcase'
 };
 for (const button of document.querySelectorAll('[data-reel]')) {
   button.addEventListener('click', () => {
-    trigger = button;
     video.src = 'media/'+clips[button.dataset.reel]+'.mp4?v=e1906ca';
     video.muted = false;
+    const source = button.getBoundingClientRect();
     dialog.showModal();
+    if (!reducedMotion.matches) {
+      const x = source.left + source.width / 2 - innerWidth / 2;
+      const y = source.top + source.height / 2 - innerHeight / 2;
+      dialog.animate([
+        { transform: 'translate(' + x * .16 + 'px,' + y * .16 + 'px) scale(.89)', opacity: 0 },
+        { transform: 'none', opacity: 1 }
+      ], { duration: 290, easing: 'cubic-bezier(.18,.8,.22,1)' });
+    }
     video.play().catch(() => {});
   });
 }
 dialog.addEventListener('close', () => {
+  if (dialog.open) return;
+  dialog.getAnimations().forEach(animation => animation.cancel());
   video.pause();
-  trigger?.focus();
 });
 dialog.addEventListener('click', (event) => {
   if (event.target !== dialog) return;
@@ -54,28 +63,79 @@ const photoCards = [...photos.querySelectorAll('.work-photo')].map((button) => {
       return null;
     }
   });
-  return { button, img, frames, preload };
+  return { button, img, frames, preload, label: button.querySelector('.photo-label') };
 });
 
 let shuffleTimer = 0;
 let turn = 0;
 
+// Measure both layouts as a batch. Only transforms move the prints between them.
+function pose({ button, label }) {
+  const css = getComputedStyle(button);
+  return {
+    x: button.offsetLeft, y: button.offsetTop,
+    labelX: label.offsetLeft, labelY: label.offsetTop,
+    angle: parseFloat(css.getPropertyValue('--angle'))
+  };
+}
+
+function shuffle() {
+  const before = photoCards.map(pose);
+  turn += 1;
+  photoCards.forEach(({ button }, index) => {
+    button.dataset.photoPosition = (index + turn) % photoCards.length + 1;
+  });
+  const after = photoCards.map(pose);
+  photoCards.forEach(({ button, img, frames, label }, index) => {
+    const slot = Number(button.dataset.photoPosition);
+    const front = slot === 5;
+    const dx = before[index].x - after[index].x;
+    const dy = before[index].y - after[index].y;
+    const lift = button.offsetWidth * (front ? .19 : .1);
+    const delay = [0, 30, 65, 95, 55, 105, 0][slot];
+    const duration = front ? 740 : 640;
+    const transform = (x, y, angle, scale) =>
+      'translate(-50%, -50%) translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')';
+    const a = before[index].angle;
+    const b = after[index].angle;
+    button.animate([
+      { transform: transform(dx, dy, a, 1), easing: 'cubic-bezier(.4,0,.75,.55)' },
+      { transform: transform(dx * .56, dy * .56 - lift, (a+b)/2 + (front ? -7 : 3), front ? 1.11 : 1.04),
+        boxShadow: '0 24px 34px rgb(0 0 0 / .52)', offset: .4, easing: 'cubic-bezier(.18,.68,.28,1)' },
+      { transform: transform(0, 0, b, 1) }
+    ], { duration, delay, fill: 'backwards' });
+
+    // Crossfade the two frames inside the same paper border.
+    const old = img.cloneNode();
+    old.style.cssText = 'position:absolute;inset:0;box-sizing:border-box;padding:inherit;pointer-events:none';
+    img.after(old);
+    img.src = frames[turn % frames.length];
+    const fade = old.animate([{ opacity: 1 }, { opacity: 0 }], {
+      delay: delay + 70, duration: 300, fill: 'both', easing: 'ease-in-out'
+    });
+    fade.onfinish = fade.oncancel = () => old.remove();
+    const lx = before[index].labelX - after[index].labelX;
+    const ly = before[index].labelY - after[index].labelY;
+    if (lx || ly) {
+      label.animate([
+        { transform: 'translate(' + lx + 'px,' + ly + 'px)' },
+        { transform: 'none' }
+      ], { delay, duration: duration * .86, fill: 'backwards', easing: 'cubic-bezier(.5,0,.2,1)' });
+    }
+  });
+}
+
 function updateShuffle() {
   clearInterval(shuffleTimer);
-  if (reducedMotion.matches || document.hidden) return;
+  if (reducedMotion.matches || document.hidden) {
+    photos.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+    return;
+  }
   shuffleTimer = setInterval(() => {
     if (dialog.open || photos.matches(':active') || photos.querySelector(':focus-visible') ||
         (hoverDevice.matches && photos.matches(':hover'))) return;
 
-    turn += 1;
-    photoCards.forEach(({ button, img, frames }, index) => {
-      button.dataset.photoPosition = (index + turn) % photoCards.length + 1;
-      img.src = frames[turn % frames.length];
-      img.animate([{ opacity: .58 }, { opacity: 1 }], {
-        duration: 330,
-        easing: 'ease-out'
-      });
-    });
+    if (photos.getBoundingClientRect().bottom > 0) shuffle();
   }, 5200);
 }
 
