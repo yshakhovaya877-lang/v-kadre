@@ -19,7 +19,9 @@ const clips = {
 };
 for (const button of document.querySelectorAll('[data-reel]')) {
   button.addEventListener('click', () => {
-    video.src = 'media/'+clips[button.dataset.reel]+'.mp4?v=e1906ca';
+    const clip = clips[button.dataset.reel];
+    const version = clip === 'action' ? 'beat2' : 'e1906ca';
+    video.src = 'media/'+clip+'.mp4?v='+version;
     video.muted = false;
     const source = button.getBoundingClientRect();
     dialog.showModal();

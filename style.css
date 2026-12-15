@@ -135,3 +135,6 @@
   .player[open]::backdrop { animation: dim-studio .24s ease-out; }
 }
 @keyframes dim-studio { from { opacity: 0; } }
+
+.work-photo[data-reel="1.54"] img[src*="creative.webp"],
+.tile [data-reel="1.54"] img { object-position: center 18%; }
