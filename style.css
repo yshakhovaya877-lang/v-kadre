@@ -86,19 +86,39 @@
 .work-photos { container-type: inline-size; }
 .photo-label {
   position: absolute;
-  inset: 8% 0 auto;
+  inset: -2% 0 auto;
   margin-inline: auto;
   width: max-content;
-  padding: .3em .65em;
-  border-radius: .35em;
-  background: var(--lime);
+  display: flex;
+  align-items: center;
+  gap: .35em;
+  padding: .23em .64em .3em;
+  background: var(--paper);
   color: var(--ink);
-  font: bold clamp(10px, 2.7cqw, 16px)/1.1 Arial, sans-serif;
-  pointer-events: none;
+  font: 600 clamp(12px, 3.45cqw, 20px)/1.15 var(--display);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .2);
+  transition: background-color .18s ease;
 }
-[data-photo-position="3"] .photo-label { inset: auto 7% 10% auto; }
-[data-photo-position="4"] .photo-label { inset: auto auto 8% 5%; }
-[data-photo-position="6"] .photo-label { inset: auto 0 9%; }
-@media (min-width: 651px) and (max-width: 700px) {
-  [data-photo-position="4"] .photo-label { padding-inline: .35em; font-size: 9px; }
+.photo-label::before {
+  content: "";
+  width: .45em;
+  height: .56em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+[data-photo-position="3"] .photo-label { inset: auto 7% -2% auto; }
+[data-photo-position="4"] .photo-label { inset: auto auto -2% 0; }
+[data-photo-position="6"] .photo-label { inset: auto 0 -2%; }
+[data-photo-position="5"] .photo-label,
+.work-photo:focus-visible .photo-label { background: var(--lime); }
+@media (hover: hover) and (pointer: fine) {
+  .work-photo:hover .photo-label { background: var(--lime); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-label { transition: none; }
+}
+@container (max-width: 330px) {
+  [data-photo-position="4"] .photo-label { padding-inline: .32em; gap: .2em; }
 }
