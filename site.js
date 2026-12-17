@@ -20,7 +20,7 @@ const clips = {
 for (const button of document.querySelectorAll('[data-reel]')) {
   button.addEventListener('click', () => {
     const clip = clips[button.dataset.reel];
-    const version = clip === 'action' ? 'beat2' : 'e1906ca';
+    const version = 'ace1712';
     video.src = 'media/'+clip+'.mp4?v='+version;
     video.muted = false;
     const source = button.getBoundingClientRect();
