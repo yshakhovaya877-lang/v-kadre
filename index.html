@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#dbff43">
 <meta name="description" content="Видео и сайты для личных проектов и бизнеса. Поздравления, рекламные ролики, спецэффекты и лендинги. Обсудите идею в Telegram">
 <title>В кадре — видео и сайты для вас и бизнеса</title>
-<link rel="stylesheet" href="style.css?v=studio5">
-<script src="site.js?v=ace1712" defer></script>
+<link rel="stylesheet" href="style.css?v=contacts2">
+<script src="site.js?v=contacts2" defer></script>
 </head>
 <body>
 <header class="header" id="top"><div class="wrap head-row">
@@ -49,8 +49,13 @@
 </div></section>
 <section class="contact" id="contact" aria-labelledby="contact-title"><div class="wrap contact-grid">
 <div class="contact-intro"><h2 id="contact-title">Обсудим<br>вашу идею?</h2><p>Напишите пару слов о проекте или просто начните с «Привет»</p>
-<a class="telegram-handle" href="https://t.me/kolpak2203?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21">@kolpak2203</a></div>
+<div class="contacts">
+<a class="telegram-handle" href="https://t.me/kolpak2203?text=Привет%21">Александр Копачев <span>@kolpak2203</span></a>
+<a class="telegram-handle" href="https://t.me/Tatiana_Moliker?text=Привет%21">Татьяна Моликер <span>@Tatiana_Moliker</span></a>
+</div></div>
 <form id="project-form" class="form" action="https://t.me/kolpak2203" method="get" aria-label="Сообщение в Telegram">
+<div class="field"><label for="recipient">Кому написать?</label>
+<select id="recipient"><option value="kolpak2203">Александр Копачев</option><option value="Tatiana_Moliker">Татьяна Моликер</option></select></div>
 <div class="field"><label for="project-type">Что хотите сделать?</label>
 <select id="project-type"><option value="">Пока обсуждаю идею</option><option>Личное видео</option><option>Рекламный ролик</option><option>Профессиональное видео</option><option>Сайт</option><option>Другое</option></select></div>
 <div class="field"><label for="project-text">Пару слов о проекте</label>
@@ -60,7 +65,7 @@
 </form>
 </div></section>
 </main>
-<footer class="foot"><div class="wrap foot-inner"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>В кадре</a><a href="https://t.me/kolpak2203">Telegram</a></div></footer>
+<footer class="foot"><div class="wrap foot-inner"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>В кадре</a><div class="foot-contacts"><a href="https://t.me/kolpak2203">Александр в Telegram</a><a href="https://t.me/Tatiana_Moliker">Татьяна в Telegram</a></div></div></footer>
 <dialog class="player" aria-label="Работы «В кадре»">
 <form method="dialog"><button class="close" type="submit" autofocus>Закрыть</button></form>
 <video controls loop playsinline preload="none" aria-label="Примеры видео и сайтов"></video>

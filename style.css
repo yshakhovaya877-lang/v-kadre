@@ -138,3 +138,11 @@
 
 .work-photo[data-reel="1.54"] img[src*="creative.webp"],
 .tile [data-reel="1.54"] img { object-position: center 18%; }
+
+.contacts { display: grid; justify-items: start; gap: 16px; }
+.contacts a { display: grid; gap: 2px; text-decoration: none; }
+.contacts span { font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+.foot-contacts { display: flex; gap: 10px 28px; flex-wrap: wrap; }
+@media (max-width: 650px) {
+  .foot-contacts { flex-direction: column; margin-top: 8px; }
+}

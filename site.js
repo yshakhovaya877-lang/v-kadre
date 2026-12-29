@@ -5,7 +5,7 @@ form.addEventListener('submit', (event) => {
   const projectType = document.querySelector('#project-type').value;
   const details = document.querySelector('#project-text').value.trim();
   const draft = ['Привет!', projectType && 'Интересует: '+projectType, details].filter(Boolean).join('\n\n');
-  const target = new URL(form.action);
+  const target = new URL('/' + document.querySelector('#recipient').value, form.action);
   target.searchParams.set('text', draft);
   window.location.assign(target.href);
 });
